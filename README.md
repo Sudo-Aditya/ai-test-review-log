@@ -1,6 +1,7 @@
 # AI Test Review Log
 
 [![CI](https://github.com/Sudo-Aditya/ai-test-review-log/actions/workflows/ci.yml/badge.svg)](https://github.com/Sudo-Aditya/ai-test-review-log/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/Live_demo-ai--test--review--log.vercel.app-000000?logo=vercel&logoColor=white)](https://ai-test-review-log.vercel.app)
 
 **What happens when a model writes your Playwright tests from the spec alone — and a QA engineer reviews every one?**
 
@@ -43,6 +44,10 @@ QA and SDET roles in 2027 assume you can work *with* AI-generated tests. The sca
 The two tests the model missed were both invite-code basics: reject a malformed format before calling the API (M1), and show the `Joining {team}` status before submit (M2). See the full table in the log.
 
 ## The app under test
+
+**Live demo:** [ai-test-review-log.vercel.app](https://ai-test-review-log.vercel.app) — the same server deployed as a Vercel function (`api/index.mjs` → `app/server.mjs`).
+
+![Invite Desk signup form](docs/screenshot.png)
 
 Invite Desk is a zero-dependency Node HTTP server with a vanilla JS front end. It needs no database, no API keys, and no browser extension.
 
@@ -90,6 +95,9 @@ docs/
   feature-spec.md          # the product contract (the source of truth for tests)
   generation-prompt.md     # prompt given to the model, plus notes for next time
   review-rubric.md         # keep / rewrite / delete / add criteria
+  screenshot.png           # Invite Desk screenshot used in this README
+api/
+  index.mjs                # Vercel serverless entry — re-exports the app handler
 generated/
   raw-ai-tests.spec.ts     # unreviewed model output — 18 tests, not run
 review/
@@ -98,6 +106,7 @@ review/
 tests/
   signup.spec.ts           # reviewed suite — 15 tests, mapping in every title
 .github/workflows/ci.yml   # install, run, upload report
+vercel.json                # live demo: route all paths to api/index.mjs
 ```
 
 ## Review conventions

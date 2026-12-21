@@ -2,7 +2,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT ?? 4173);
@@ -267,7 +267,7 @@ async function handleRequest(req, res) {
   res.end('Not found');
 }
 
-const server = http.createServer((req, res) => {
+export function requestListener(req, res) {
   handleRequest(req, res).catch((error) => {
     console.error(error);
     if (!res.headersSent) {
@@ -275,8 +275,14 @@ const server = http.createServer((req, res) => {
     }
     res.end('Internal server error');
   });
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`Invite Desk listening on http://${HOST}:${PORT}`);
-});
+const isDirectRun =
+  Boolean(process.argv[1]) && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isDirectRun) {
+  const server = http.createServer(requestListener);
+  server.listen(PORT, HOST, () => {
+    console.log(`Invite Desk listening on http://${HOST}:${PORT}`);
+  });
+}
