@@ -109,3 +109,7 @@ Every final test title carries its provenance: `Gnn kept`, `Gnn rewritten`, or `
 - Invite Desk is intentionally small; the point is the review record, not the app's complexity.
 - One prompt, one model, one review pass. The rubric and log are the reusable part.
 - The review log is a point-in-time judgment. A different reviewer would reasonably rewrite some of the "kept" tests or keep something I deleted — what matters is that the reason is written down and tied to the spec.
+
+## License
+
+[MIT](LICENSE)
