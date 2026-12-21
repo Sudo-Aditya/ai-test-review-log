@@ -53,7 +53,8 @@ function getSession(req, res) {
 // ---------------------------------------------------------------------------
 
 function normalizeInvite(raw) {
-  return String(raw ?? '').trim();
+  // Invite codes are case-insensitive per the spec; lookups use upper-case keys.
+  return String(raw ?? '').trim().toUpperCase();
 }
 
 function lookupInvite(raw) {
