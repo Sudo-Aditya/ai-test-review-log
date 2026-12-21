@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invite Desk — Join your team</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-label="About Invite Desk">
+        <p class="eyebrow">Invite Desk</p>
+        <h1>Welcome to the team.</h1>
+        <p>
+          Invite Desk is the demo app under test for this repository. It is a small invite-only signup flow with
+          just enough rules — work emails, password policy, invite states, and rate limiting — to make test review
+          interesting.
+        </p>
+        <span class="pill">Demo app under test</span>
+      </section>
+
+      <section class="card" id="signup-section" aria-labelledby="signup-title">
+        <h2 id="signup-title">Join your team</h2>
+        <p class="lede">Create your account with the invite code your team lead shared.</p>
+
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+            <p class="field-error" id="name-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" />
+            <p class="field-error" id="email-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              aria-describedby="password-error password-rules"
+            />
+            <p class="field-error" id="password-error" role="alert"></p>
+            <ul class="rules" id="password-rules" aria-label="Password requirements">
+              <li data-rule="length"><span>At least 10 characters</span> <span class="rule-status">— not met</span></li>
+              <li data-rule="cases"><span>Upper and lowercase letters</span> <span class="rule-status">— not met</span></li>
+              <li data-rule="number"><span>At least one number</span> <span class="rule-status">— not met</span></li>
+              <li data-rule="symbol"><span>At least one symbol</span> <span class="rule-status">— not met</span></li>
+            </ul>
+          </div>
+
+          <div class="field">
+            <label for="inviteCode">Invite code</label>
+            <input
+              id="inviteCode"
+              name="inviteCode"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="invite-hint invite-status inviteCode-error"
+            />
+            <p class="hint" id="invite-hint">Format: XXXX-XXXX. Try ACME-2027.</p>
+            <p class="invite-status" id="invite-status" role="status"></p>
+            <p class="field-error" id="inviteCode-error" role="alert"></p>
+          </div>
+
+          <div class="field checkbox">
+            <div class="checkbox-row">
+              <input id="terms" name="terms" type="checkbox" aria-describedby="terms-error" />
+              <label for="terms">I agree to the Terms of Service</label>
+            </div>
+            <p class="field-error" id="terms-error" role="alert"></p>
+          </div>
+
+          <button type="submit" id="submit">Create my account</button>
+        </form>
+      </section>
+
+      <section class="card success" id="success-panel" role="status" aria-live="polite" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <h2 tabindex="-1">You're in!</h2>
+        <p class="lede" id="success-welcome"></p>
+        <p class="hint" id="success-verify"></p>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

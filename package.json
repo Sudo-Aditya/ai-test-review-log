@@ -1,0 +1,17 @@
+{
+  "name": "ai-test-review-log",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A human review log for AI-generated Playwright tests: what I kept, rewrote, and deleted — and why.",
+  "type": "module",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.10.1"
+  }
+}
